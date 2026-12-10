@@ -1,0 +1,2 @@
+-keep class com.oneflow.launcher.service.OneFlowAccessibilityService { *; }
+-dontwarn android.app.StatusBarManager

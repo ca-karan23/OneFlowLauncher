@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- OneFlow Design Tokens: Obsidian Glass + One UI Indigo/Cyan -->
+    <color name="oneflow_bg">#0E1015</color>
+    <color name="oneflow_surface">#181B24</color>
+    <color name="oneflow_surface_elevated">#222634</color>
+    <color name="oneflow_glass_dock">#99141720</color>
+    <color name="oneflow_glass_drawer">#E610131A</color>
+    <color name="oneflow_glass_folder">#F01A1E29</color>
+    <color name="oneflow_glass_stroke">#2EFFFFFF</color>
+    <color name="oneflow_primary">#5B6CF9</color>
+    <color name="oneflow_accent">#26D0CE</color>
+    <color name="oneflow_text_primary">#F5F7FA</color>
+    <color name="oneflow_text_secondary">#9AA3B2</color>
+    <color name="oneflow_scrim">#73000000</color>
+    <color name="oneflow_dot_active">#F5F7FA</color>
+    <color name="oneflow_dot_inactive">#55FFFFFF</color>
+</resources>

@@ -1,0 +1,225 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/rootContainer"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:clipChildren="false"
+    android:clipToPadding="false">
+
+    <!-- Home Screen Layer -->
+    <LinearLayout
+        android:id="@+id/homeLayer"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:clipChildren="false"
+        android:clipToPadding="false"
+        android:orientation="vertical"
+        android:paddingTop="40dp"
+        android:paddingBottom="18dp">
+
+        <!-- One UI Clock & Date Hero Header -->
+        <LinearLayout
+            android:id="@+id/clockHeader"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingHorizontal="24dp"
+            android:paddingTop="12dp"
+            android:paddingBottom="10dp">
+
+            <TextClock
+                android:id="@+id/tvClockTime"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:fontFamily="sans-serif-light"
+                android:format12Hour="h:mm"
+                android:format24Hour="HH:mm"
+                android:shadowColor="#80000000"
+                android:shadowDy="2"
+                android:shadowRadius="6"
+                android:textColor="@color/oneflow_text_primary"
+                android:textSize="54sp" />
+
+            <TextClock
+                android:id="@+id/tvClockDate"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="-4dp"
+                android:fontFamily="sans-serif-medium"
+                android:format12Hour="EEE, d MMMM"
+                android:format24Hour="EEE, d MMMM"
+                android:shadowColor="#80000000"
+                android:shadowDy="1"
+                android:shadowRadius="4"
+                android:textColor="#E6F5F7FA"
+                android:textSize="15sp" />
+        </LinearLayout>
+
+        <!-- Paginated Home Workspace -->
+        <androidx.viewpager2.widget.ViewPager2
+            android:id="@+id/vpHomeWorkspace"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:clipChildren="false"
+            android:clipToPadding="false" />
+
+        <!-- Page Indicator Dots -->
+        <LinearLayout
+            android:id="@+id/llPageDots"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_horizontal"
+            android:layout_marginBottom="10dp"
+            android:gravity="center"
+            android:orientation="horizontal" />
+
+        <!-- One UI Bottom Frosted Glass Dock -->
+        <LinearLayout
+            android:id="@+id/llDock"
+            android:layout_width="match_parent"
+            android:layout_height="84dp"
+            android:layout_marginHorizontal="16dp"
+            android:background="@drawable/bg_dock_glass"
+            android:clipChildren="false"
+            android:clipToPadding="false"
+            android:gravity="center"
+            android:orientation="horizontal"
+            android:paddingHorizontal="8dp" />
+    </LinearLayout>
+
+    <!-- App Drawer Overlay (One UI Translucent Sheet) -->
+    <LinearLayout
+        android:id="@+id/drawerOverlay"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@color/oneflow_glass_drawer"
+        android:clickable="true"
+        android:focusable="true"
+        android:orientation="vertical"
+        android:paddingTop="40dp"
+        android:paddingBottom="18dp"
+        android:visibility="gone">
+
+        <!-- Drawer Horizontal Paginated Mode -->
+        <androidx.viewpager2.widget.ViewPager2
+            android:id="@+id/vpDrawerPages"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:clipChildren="false"
+            android:clipToPadding="false" />
+
+        <!-- Drawer Vertical Scroll Mode -->
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/rvDrawerVertical"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:clipChildren="false"
+            android:clipToPadding="false"
+            android:paddingHorizontal="14dp"
+            android:paddingTop="8dp"
+            android:visibility="gone" />
+
+        <!-- Empty Search State -->
+        <TextView
+            android:id="@+id/tvDrawerEmpty"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:gravity="center"
+            android:text="@string/empty_search_state"
+            android:textColor="@color/oneflow_text_secondary"
+            android:textSize="15sp"
+            android:visibility="gone" />
+
+        <!-- Drawer Page Indicator Dots -->
+        <LinearLayout
+            android:id="@+id/llDrawerDots"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_horizontal"
+            android:layout_marginBottom="10dp"
+            android:gravity="center"
+            android:orientation="horizontal" />
+
+        <!-- One UI Bottom Search Bar + Settings Trigger -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="52dp"
+            android:layout_marginHorizontal="18dp"
+            android:background="@drawable/bg_search_pill"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingHorizontal="16dp">
+
+            <ImageView
+                android:layout_width="20dp"
+                android:layout_height="20dp"
+                android:contentDescription="@null"
+                android:src="@drawable/ic_search" />
+
+            <EditText
+                android:id="@+id/etDrawerSearch"
+                android:layout_width="0dp"
+                android:layout_height="match_parent"
+                android:layout_marginHorizontal="10dp"
+                android:layout_weight="1"
+                android:background="@null"
+                android:hint="@string/search_apps_hint"
+                android:imeOptions="actionSearch"
+                android:inputType="text"
+                android:maxLines="1"
+                android:textColor="@color/oneflow_text_primary"
+                android:textColorHint="@color/oneflow_text_secondary"
+                android:textSize="15sp" />
+
+            <ImageButton
+                android:id="@+id/btnDrawerSettings"
+                android:layout_width="36dp"
+                android:layout_height="36dp"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:contentDescription="@string/action_launcher_settings"
+                android:src="@drawable/ic_settings_gear" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <!-- One UI Large Folder Popup Overlay -->
+    <FrameLayout
+        android:id="@+id/folderScrim"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@color/oneflow_scrim"
+        android:clickable="true"
+        android:focusable="true"
+        android:visibility="gone">
+
+        <LinearLayout
+            android:id="@+id/folderCard"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:layout_marginHorizontal="24dp"
+            android:background="@drawable/bg_folder_card"
+            android:orientation="vertical"
+            android:padding="20dp">
+
+            <TextView
+                android:id="@+id/tvFolderTitle"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="12dp"
+                android:fontFamily="sans-serif-medium"
+                android:gravity="center"
+                android:textColor="@color/oneflow_text_primary"
+                android:textSize="20sp" />
+
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/rvFolderApps"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:overScrollMode="never" />
+        </LinearLayout>
+    </FrameLayout>
+</FrameLayout>

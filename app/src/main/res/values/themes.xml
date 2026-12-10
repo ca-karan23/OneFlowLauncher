@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.OneFlow.Launcher" parent="Theme.Material3.Dark.NoActionBar">
+        <item name="android:windowShowWallpaper">true</item>
+        <item name="android:windowBackground">@android:color/transparent</item>
+        <item name="android:colorBackgroundCacheHint">@null</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <item name="colorPrimary">@color/oneflow_primary</item>
+        <item name="colorSecondary">@color/oneflow_accent</item>
+    </style>
+
+    <style name="Theme.OneFlow.Settings" parent="Theme.Material3.Dark.NoActionBar">
+        <item name="android:windowBackground">@color/oneflow_bg</item>
+        <item name="android:statusBarColor">@color/oneflow_bg</item>
+        <item name="android:navigationBarColor">@color/oneflow_bg</item>
+        <item name="colorPrimary">@color/oneflow_primary</item>
+        <item name="colorSecondary">@color/oneflow_accent</item>
+        <item name="colorSurface">@color/oneflow_surface</item>
+    </style>
+</resources>

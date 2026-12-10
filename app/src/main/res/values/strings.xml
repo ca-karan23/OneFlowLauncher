@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">OneFlow Launcher</string>
+    <string name="settings_title">OneFlow Settings</string>
+    <string name="search_apps_hint">Search apps…</string>
+    <string name="empty_search_state">No matching apps found</string>
+    <string name="accessibility_service_label">OneFlow Screen Lock</string>
+    <string name="accessibility_service_desc">Allows OneFlow Launcher to lock the screen when you double-tap empty space on the home screen.</string>
+    <string name="action_app_info">App info</string>
+    <string name="action_uninstall">Uninstall</string>
+    <string name="action_hide_app">Hide from drawer</string>
+    <string name="action_launcher_settings">Launcher settings</string>
+    <string name="action_wallpapers">Wallpaper &amp; style</string>
+    <string name="toast_enable_double_tap">Enable OneFlow Screen Lock in Accessibility to use Double-Tap to Sleep</string>
+    <string name="section_layout">Home &amp; Drawer Layout</string>
+    <string name="section_icons">One UI Icon Style</string>
+    <string name="section_motion">Animations &amp; Gestures</string>
+    <string name="section_system">System &amp; Privacy</string>
+</resources>

@@ -1,0 +1,210 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/oneflow_bg"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingHorizontal="18dp"
+        android:paddingTop="44dp"
+        android:paddingBottom="36dp">
+
+        <!-- One UI Spacious Header -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="6dp"
+            android:fontFamily="sans-serif-medium"
+            android:text="@string/settings_title"
+            android:textColor="@color/oneflow_text_primary"
+            android:textSize="30sp" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="6dp"
+            android:layout_marginTop="4dp"
+            android:layout_marginBottom="22dp"
+            android:text="One UI-inspired motion, squircle icons &amp; layout"
+            android:textColor="@color/oneflow_text_secondary"
+            android:textSize="13sp" />
+
+        <!-- Section 1: Layout -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="10dp"
+            android:layout_marginBottom="8dp"
+            android:text="@string/section_layout"
+            android:textColor="@color/oneflow_accent"
+            android:textSize="12sp"
+            android:textStyle="bold" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="18dp"
+            android:background="@drawable/bg_settings_card"
+            android:orientation="vertical"
+            android:padding="16dp">
+
+            <com.google.android.material.switchmaterial.SwitchMaterial
+                android:id="@+id/swHorizontalDrawer"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Horizontal One UI App Drawer"
+                android:textColor="@color/oneflow_text_primary"
+                android:textSize="15sp" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="14dp"
+                android:text="Turn off for a vertical A-Z scrolling drawer"
+                android:textColor="@color/oneflow_text_secondary"
+                android:textSize="12sp" />
+
+            <com.google.android.material.switchmaterial.SwitchMaterial
+                android:id="@+id/swFiveColumns"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="5-Column Grid Density"
+                android:textColor="@color/oneflow_text_primary"
+                android:textSize="15sp" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Default is 4 columns for comfortable one-handed tapping"
+                android:textColor="@color/oneflow_text_secondary"
+                android:textSize="12sp" />
+        </LinearLayout>
+
+        <!-- Section 2: One UI Icons -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="10dp"
+            android:layout_marginBottom="8dp"
+            android:text="@string/section_icons"
+            android:textColor="@color/oneflow_accent"
+            android:textSize="12sp"
+            android:textStyle="bold" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="18dp"
+            android:background="@drawable/bg_settings_card"
+            android:orientation="vertical"
+            android:padding="16dp">
+
+            <com.google.android.material.switchmaterial.SwitchMaterial
+                android:id="@+id/swSquircleIcons"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="One UI Squircle Icon Mask"
+                android:textColor="@color/oneflow_text_primary"
+                android:textSize="15sp" />
+
+            <com.google.android.material.switchmaterial.SwitchMaterial
+                android:id="@+id/swBuiltInIcons"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text="Modern Built-in System Icons"
+                android:textColor="@color/oneflow_text_primary"
+                android:textSize="15sp" />
+        </LinearLayout>
+
+        <!-- Section 3: Motion & Gestures -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="10dp"
+            android:layout_marginBottom="8dp"
+            android:text="@string/section_motion"
+            android:textColor="@color/oneflow_accent"
+            android:textSize="12sp"
+            android:textStyle="bold" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="18dp"
+            android:background="@drawable/bg_settings_card"
+            android:orientation="vertical"
+            android:padding="16dp">
+
+            <com.google.android.material.switchmaterial.SwitchMaterial
+                android:id="@+id/swDoubleTapSleep"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="Double-Tap Home to Lock Screen"
+                android:textColor="@color/oneflow_text_primary"
+                android:textSize="15sp" />
+
+            <TextView
+                android:id="@+id/tvAnimSpeedLabel"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="14dp"
+                android:text="Spring Animation Speed: 1.0x"
+                android:textColor="@color/oneflow_text_primary"
+                android:textSize="14sp" />
+
+            <SeekBar
+                android:id="@+id/sbAnimSpeed"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:max="2"
+                android:progress="1" />
+        </LinearLayout>
+
+        <!-- Section 4: System & Privacy -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="10dp"
+            android:layout_marginBottom="8dp"
+            android:text="@string/section_system"
+            android:textColor="@color/oneflow_accent"
+            android:textSize="12sp"
+            android:textStyle="bold" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@drawable/bg_settings_card"
+            android:orientation="vertical"
+            android:padding="16dp">
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnHiddenApps"
+                style="@style/Widget.Material3.Button.TonalButton"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:text="Manage Hidden Apps" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnAccessibility"
+                style="@style/Widget.Material3.Button.TonalButton"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:layout_marginTop="10dp"
+                android:text="Enable Screen Lock Accessibility Service" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnDefaultLauncher"
+                android:layout_width="match_parent"
+                android:layout_height="50dp"
+                android:layout_marginTop="10dp"
+                android:text="Set OneFlow as Default Launcher" />
+        </LinearLayout>
+    </LinearLayout>
+</ScrollView>
