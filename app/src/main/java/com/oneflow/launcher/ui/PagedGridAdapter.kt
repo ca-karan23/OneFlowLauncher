@@ -13,6 +13,7 @@ import com.oneflow.launcher.databinding.ItemHomePageBinding
 class PagedGridAdapter(
     private var pages: List<List<HomeItem>>,
     private var columns: Int,
+    private var hideLabels: Boolean,
     private val onAppClick: (View, AppInfo) -> Unit,
     private val onAppLongClick: (View, AppInfo) -> Unit,
     private val onFolderClick: (View, FolderInfo) -> Unit
@@ -30,6 +31,7 @@ class PagedGridAdapter(
         rv.layoutManager = GridLayoutManager(rv.context, columns)
         rv.adapter = AppGridAdapter(
             items = pages[position],
+            hideLabels = hideLabels,
             onAppClick = onAppClick,
             onAppLongClick = onAppLongClick,
             onFolderClick = onFolderClick
@@ -38,9 +40,10 @@ class PagedGridAdapter(
 
     override fun getItemCount(): Int = pages.size
 
-    fun update(newPages: List<List<HomeItem>>, newColumns: Int) {
+    fun update(newPages: List<List<HomeItem>>, newColumns: Int, hideAppLabels: Boolean) {
         pages = newPages
         columns = newColumns
+        hideLabels = hideAppLabels
         notifyDataSetChanged()
     }
 }

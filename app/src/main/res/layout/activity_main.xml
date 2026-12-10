@@ -6,7 +6,15 @@
     android:clipChildren="false"
     android:clipToPadding="false">
 
-    <!-- Home Screen Layer -->
+    <!-- OxygenOS-style Wallpaper Dim Overlay -->
+    <View
+        android:id="@+id/wallpaperDimOverlay"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:alpha="0.0"
+        android:background="#000000" />
+
+    <!-- Home Screen Workspace Layer (gets real GPU blur on Android 12+ when drawer/menus open) -->
     <LinearLayout
         android:id="@+id/homeLayer"
         android:layout_width="match_parent"
@@ -15,17 +23,17 @@
         android:clipToPadding="false"
         android:orientation="vertical"
         android:paddingTop="40dp"
-        android:paddingBottom="18dp">
+        android:paddingBottom="16dp">
 
-        <!-- One UI Clock & Date Hero Header -->
+        <!-- Pixel At-a-Glance + One UI Clock Header -->
         <LinearLayout
             android:id="@+id/clockHeader"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical"
             android:paddingHorizontal="24dp"
-            android:paddingTop="12dp"
-            android:paddingBottom="10dp">
+            android:paddingTop="8dp"
+            android:paddingBottom="8dp">
 
             <TextClock
                 android:id="@+id/tvClockTime"
@@ -37,23 +45,51 @@
                 android:shadowColor="#80000000"
                 android:shadowDy="2"
                 android:shadowRadius="6"
-                android:textColor="@color/oneflow_text_primary"
-                android:textSize="54sp" />
+                android:textColor="@color/oem_text_primary"
+                android:textSize="52sp" />
 
-            <TextClock
-                android:id="@+id/tvClockDate"
+            <LinearLayout
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="-4dp"
-                android:fontFamily="sans-serif-medium"
-                android:format12Hour="EEE, d MMMM"
-                android:format24Hour="EEE, d MMMM"
-                android:shadowColor="#80000000"
-                android:shadowDy="1"
-                android:shadowRadius="4"
-                android:textColor="#E6F5F7FA"
-                android:textSize="15sp" />
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <TextClock
+                    android:id="@+id/tvClockDate"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="sans-serif-medium"
+                    android:format12Hour="EEE, d MMMM"
+                    android:format24Hour="EEE, d MMMM"
+                    android:shadowColor="#80000000"
+                    android:shadowDy="1"
+                    android:shadowRadius="4"
+                    android:textColor="#EBFFFFFF"
+                    android:textSize="14sp" />
+
+                <TextView
+                    android:id="@+id/tvAtAGlanceMeta"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="10dp"
+                    android:fontFamily="sans-serif-medium"
+                    android:shadowColor="#80000000"
+                    android:shadowDy="1"
+                    android:shadowRadius="4"
+                    android:textColor="#D0FFFFFF"
+                    android:textSize="13sp" />
+            </LinearLayout>
         </LinearLayout>
+
+        <!-- Dynamic System Widget Container (populated when user adds a widget) -->
+        <FrameLayout
+            android:id="@+id/widgetHostContainer"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginHorizontal="16dp"
+            android:layout_marginBottom="6dp"
+            android:visibility="gone" />
 
         <!-- Paginated Home Workspace -->
         <androidx.viewpager2.widget.ViewPager2
@@ -74,11 +110,11 @@
             android:gravity="center"
             android:orientation="horizontal" />
 
-        <!-- One UI Bottom Frosted Glass Dock -->
+        <!-- One UI Frosted Glass Dock -->
         <LinearLayout
             android:id="@+id/llDock"
             android:layout_width="match_parent"
-            android:layout_height="84dp"
+            android:layout_height="80dp"
             android:layout_marginHorizontal="16dp"
             android:background="@drawable/bg_dock_glass"
             android:clipChildren="false"
@@ -86,111 +122,282 @@
             android:gravity="center"
             android:orientation="horizontal"
             android:paddingHorizontal="8dp" />
-    </LinearLayout>
 
-    <!-- App Drawer Overlay (One UI Translucent Sheet) -->
-    <LinearLayout
-        android:id="@+id/drawerOverlay"
-        android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:background="@color/oneflow_glass_drawer"
-        android:clickable="true"
-        android:focusable="true"
-        android:orientation="vertical"
-        android:paddingTop="40dp"
-        android:paddingBottom="18dp"
-        android:visibility="gone">
-
-        <!-- Drawer Horizontal Paginated Mode -->
-        <androidx.viewpager2.widget.ViewPager2
-            android:id="@+id/vpDrawerPages"
-            android:layout_width="match_parent"
-            android:layout_height="0dp"
-            android:layout_weight="1"
-            android:clipChildren="false"
-            android:clipToPadding="false" />
-
-        <!-- Drawer Vertical Scroll Mode -->
-        <androidx.recyclerview.widget.RecyclerView
-            android:id="@+id/rvDrawerVertical"
-            android:layout_width="match_parent"
-            android:layout_height="0dp"
-            android:layout_weight="1"
-            android:clipChildren="false"
-            android:clipToPadding="false"
-            android:paddingHorizontal="14dp"
-            android:paddingTop="8dp"
-            android:visibility="gone" />
-
-        <!-- Empty Search State -->
-        <TextView
-            android:id="@+id/tvDrawerEmpty"
-            android:layout_width="match_parent"
-            android:layout_height="0dp"
-            android:layout_weight="1"
-            android:gravity="center"
-            android:text="@string/empty_search_state"
-            android:textColor="@color/oneflow_text_secondary"
-            android:textSize="15sp"
-            android:visibility="gone" />
-
-        <!-- Drawer Page Indicator Dots -->
+        <!-- Pixel-Style Bottom Search Pill -->
         <LinearLayout
-            android:id="@+id/llDrawerDots"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_gravity="center_horizontal"
-            android:layout_marginBottom="10dp"
-            android:gravity="center"
-            android:orientation="horizontal" />
-
-        <!-- One UI Bottom Search Bar + Settings Trigger -->
-        <LinearLayout
+            android:id="@+id/pixelSearchBar"
             android:layout_width="match_parent"
-            android:layout_height="52dp"
+            android:layout_height="46dp"
             android:layout_marginHorizontal="18dp"
-            android:background="@drawable/bg_search_pill"
+            android:layout_marginTop="10dp"
+            android:background="@drawable/bg_pixel_search"
             android:gravity="center_vertical"
             android:orientation="horizontal"
             android:paddingHorizontal="16dp">
 
             <ImageView
-                android:layout_width="20dp"
-                android:layout_height="20dp"
+                android:layout_width="18dp"
+                android:layout_height="18dp"
                 android:contentDescription="@null"
                 android:src="@drawable/ic_search" />
 
-            <EditText
-                android:id="@+id/etDrawerSearch"
+            <TextView
                 android:layout_width="0dp"
-                android:layout_height="match_parent"
-                android:layout_marginHorizontal="10dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="12dp"
                 android:layout_weight="1"
-                android:background="@null"
-                android:hint="@string/search_apps_hint"
-                android:imeOptions="actionSearch"
-                android:inputType="text"
-                android:maxLines="1"
-                android:textColor="@color/oneflow_text_primary"
-                android:textColorHint="@color/oneflow_text_secondary"
-                android:textSize="15sp" />
-
-            <ImageButton
-                android:id="@+id/btnDrawerSettings"
-                android:layout_width="36dp"
-                android:layout_height="36dp"
-                android:background="?attr/selectableItemBackgroundBorderless"
-                android:contentDescription="@string/action_launcher_settings"
-                android:src="@drawable/ic_settings_gear" />
+                android:text="Search apps &amp; web…"
+                android:textColor="#B8FFFFFF"
+                android:textSize="14sp" />
         </LinearLayout>
     </LinearLayout>
+
+    <!-- OEM Home Edit Mode Overlay (HyperOS / One UI style) -->
+    <FrameLayout
+        android:id="@+id/editModeOverlay"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:visibility="gone">
+
+        <TextView
+            android:id="@+id/btnEditDone"
+            android:layout_width="wrap_content"
+            android:layout_height="38dp"
+            android:layout_gravity="top|end"
+            android:layout_marginTop="46dp"
+            android:layout_marginEnd="20dp"
+            android:background="@drawable/bg_done_pill"
+            android:fontFamily="sans-serif-medium"
+            android:gravity="center"
+            android:paddingHorizontal="20dp"
+            android:text="Done"
+            android:textColor="#FFFFFF"
+            android:textSize="14sp" />
+
+        <!-- Bottom 4-Button OEM Toolbar: Wallpaper / Effects / Widgets / Settings -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_gravity="bottom"
+            android:layout_marginBottom="26dp"
+            android:gravity="center"
+            android:orientation="horizontal"
+            android:paddingHorizontal="16dp">
+
+            <LinearLayout
+                android:id="@+id/btnEditWallpaper"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:gravity="center"
+                android:orientation="vertical">
+
+                <ImageView
+                    android:layout_width="54dp"
+                    android:layout_height="54dp"
+                    android:background="@drawable/bg_edit_circle"
+                    android:contentDescription="Wallpaper"
+                    android:padding="15dp"
+                    android:src="@drawable/ic_wallpaper" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp"
+                    android:text="Wallpaper"
+                    android:textColor="@color/oem_text_primary"
+                    android:textSize="12sp" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/btnEditEffects"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:gravity="center"
+                android:orientation="vertical">
+
+                <ImageView
+                    android:layout_width="54dp"
+                    android:layout_height="54dp"
+                    android:background="@drawable/bg_edit_circle"
+                    android:contentDescription="Effects"
+                    android:padding="15dp"
+                    android:src="@drawable/ic_effects" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp"
+                    android:text="Effects"
+                    android:textColor="@color/oem_text_primary"
+                    android:textSize="12sp" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/btnEditWidgets"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:gravity="center"
+                android:orientation="vertical">
+
+                <ImageView
+                    android:layout_width="54dp"
+                    android:layout_height="54dp"
+                    android:background="@drawable/bg_edit_circle"
+                    android:contentDescription="Widgets"
+                    android:padding="15dp"
+                    android:src="@drawable/ic_widgets" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp"
+                    android:text="Widgets"
+                    android:textColor="@color/oem_text_primary"
+                    android:textSize="12sp" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/btnEditSettings"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:gravity="center"
+                android:orientation="vertical">
+
+                <ImageView
+                    android:layout_width="54dp"
+                    android:layout_height="54dp"
+                    android:background="@drawable/bg_edit_circle"
+                    android:contentDescription="Settings"
+                    android:padding="15dp"
+                    android:src="@drawable/ic_settings_gear" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp"
+                    android:text="Settings"
+                    android:textColor="@color/oem_text_primary"
+                    android:textSize="12sp" />
+            </LinearLayout>
+        </LinearLayout>
+    </FrameLayout>
+
+    <!-- App Drawer Overlay with Real Frosted Blur -->
+    <FrameLayout
+        android:id="@+id/drawerOverlay"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:clickable="true"
+        android:focusable="true"
+        android:visibility="gone">
+
+        <!-- Fast blurred wallpaper backdrop for Android 10/11 + tinted glass scrim -->
+        <ImageView
+            android:id="@+id/ivDrawerBlurBg"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:contentDescription="@null"
+            android:scaleType="centerCrop" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:background="@color/oem_glass_drawer"
+            android:orientation="vertical"
+            android:paddingTop="42dp"
+            android:paddingBottom="18dp">
+
+            <androidx.viewpager2.widget.ViewPager2
+                android:id="@+id/vpDrawerPages"
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_weight="1"
+                android:clipChildren="false"
+                android:clipToPadding="false" />
+
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/rvDrawerVertical"
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_weight="1"
+                android:clipChildren="false"
+                android:clipToPadding="false"
+                android:paddingHorizontal="14dp"
+                android:paddingTop="6dp"
+                android:visibility="gone" />
+
+            <TextView
+                android:id="@+id/tvDrawerEmpty"
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_weight="1"
+                android:gravity="center"
+                android:text="@string/empty_search_state"
+                android:textColor="@color/oem_text_secondary"
+                android:textSize="15sp"
+                android:visibility="gone" />
+
+            <LinearLayout
+                android:id="@+id/llDrawerDots"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center_horizontal"
+                android:layout_marginBottom="10dp"
+                android:gravity="center"
+                android:orientation="horizontal" />
+
+            <!-- One UI Bottom Search Pill + Settings -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="52dp"
+                android:layout_marginHorizontal="18dp"
+                android:background="@drawable/bg_search_pill"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:paddingHorizontal="16dp">
+
+                <ImageView
+                    android:layout_width="20dp"
+                    android:layout_height="20dp"
+                    android:contentDescription="@null"
+                    android:src="@drawable/ic_search" />
+
+                <EditText
+                    android:id="@+id/etDrawerSearch"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_marginHorizontal="10dp"
+                    android:layout_weight="1"
+                    android:background="@null"
+                    android:hint="@string/search_apps_hint"
+                    android:imeOptions="actionSearch"
+                    android:inputType="text"
+                    android:maxLines="1"
+                    android:textColor="@color/oem_text_primary"
+                    android:textColorHint="@color/oem_text_secondary"
+                    android:textSize="15sp" />
+
+                <ImageButton
+                    android:id="@+id/btnDrawerSettings"
+                    android:layout_width="36dp"
+                    android:layout_height="36dp"
+                    android:background="?attr/selectableItemBackgroundBorderless"
+                    android:contentDescription="@string/settings_title"
+                    android:src="@drawable/ic_settings_gear" />
+            </LinearLayout>
+        </LinearLayout>
+    </FrameLayout>
 
     <!-- One UI Large Folder Popup Overlay -->
     <FrameLayout
         android:id="@+id/folderScrim"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:background="@color/oneflow_scrim"
+        android:background="@color/oem_scrim"
         android:clickable="true"
         android:focusable="true"
         android:visibility="gone">
@@ -212,7 +419,7 @@
                 android:layout_marginBottom="12dp"
                 android:fontFamily="sans-serif-medium"
                 android:gravity="center"
-                android:textColor="@color/oneflow_text_primary"
+                android:textColor="@color/oem_text_primary"
                 android:textSize="20sp" />
 
             <androidx.recyclerview.widget.RecyclerView
@@ -220,6 +427,286 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:overScrollMode="never" />
+        </LinearLayout>
+    </FrameLayout>
+
+    <!-- Sleek Modern Floating App Action Card (replaces ugly PopupMenu) -->
+    <FrameLayout
+        android:id="@+id/appMenuScrim"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="#66000000"
+        android:clickable="true"
+        android:focusable="true"
+        android:visibility="gone">
+
+        <LinearLayout
+            android:id="@+id/appMenuCard"
+            android:layout_width="270dp"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:background="@drawable/bg_context_menu"
+            android:orientation="vertical"
+            android:padding="16dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:paddingBottom="12dp">
+
+                <ImageView
+                    android:id="@+id/ivMenuAppIcon"
+                    android:layout_width="40dp"
+                    android:layout_height="40dp"
+                    android:contentDescription="@null" />
+
+                <TextView
+                    android:id="@+id/tvMenuAppName"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="12dp"
+                    android:layout_weight="1"
+                    android:ellipsize="end"
+                    android:fontFamily="sans-serif-medium"
+                    android:maxLines="1"
+                    android:textColor="@color/oem_text_primary"
+                    android:textSize="16sp" />
+            </LinearLayout>
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:background="@color/oem_divider" />
+
+            <TextView
+                android:id="@+id/btnMenuEditApp"
+                android:layout_width="match_parent"
+                android:layout_height="46dp"
+                android:background="?attr/selectableItemBackground"
+                android:gravity="center_vertical"
+                android:paddingHorizontal="6dp"
+                android:text="Edit icon, name &amp; animation"
+                android:textColor="@color/oem_text_primary"
+                android:textSize="15sp" />
+
+            <TextView
+                android:id="@+id/btnMenuAppInfo"
+                android:layout_width="match_parent"
+                android:layout_height="46dp"
+                android:background="?attr/selectableItemBackground"
+                android:gravity="center_vertical"
+                android:paddingHorizontal="6dp"
+                android:text="App info"
+                android:textColor="@color/oem_text_primary"
+                android:textSize="15sp" />
+
+            <TextView
+                android:id="@+id/btnMenuHideApp"
+                android:layout_width="match_parent"
+                android:layout_height="46dp"
+                android:background="?attr/selectableItemBackground"
+                android:gravity="center_vertical"
+                android:paddingHorizontal="6dp"
+                android:text="Hide app"
+                android:textColor="@color/oem_text_primary"
+                android:textSize="15sp" />
+
+            <TextView
+                android:id="@+id/btnMenuUninstall"
+                android:layout_width="match_parent"
+                android:layout_height="46dp"
+                android:background="?attr/selectableItemBackground"
+                android:gravity="center_vertical"
+                android:paddingHorizontal="6dp"
+                android:text="Uninstall"
+                android:textColor="#FF6B6B"
+                android:textSize="15sp" />
+        </LinearLayout>
+    </FrameLayout>
+
+    <!-- HyperOS-Style Quick Home Screen Settings Bottom Sheet -->
+    <FrameLayout
+        android:id="@+id/quickSheetScrim"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="#66000000"
+        android:clickable="true"
+        android:focusable="true"
+        android:visibility="gone">
+
+        <LinearLayout
+            android:id="@+id/quickSheetCard"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_gravity="bottom"
+            android:background="@drawable/bg_bottom_sheet"
+            android:orientation="vertical"
+            android:paddingHorizontal="16dp"
+            android:paddingTop="10dp"
+            android:paddingBottom="28dp">
+
+            <View
+                android:layout_width="42dp"
+                android:layout_height="4dp"
+                android:layout_gravity="center_horizontal"
+                android:layout_marginBottom="14dp"
+                android:background="@drawable/bg_handle_bar" />
+
+            <FrameLayout
+                android:layout_width="match_parent"
+                android:layout_height="40dp"
+                android:layout_marginBottom="14dp">
+
+                <ImageButton
+                    android:id="@+id/btnCloseQuickSheet"
+                    android:layout_width="36dp"
+                    android:layout_height="36dp"
+                    android:layout_gravity="start|center_vertical"
+                    android:background="?attr/selectableItemBackgroundBorderless"
+                    android:contentDescription="Close"
+                    android:src="@drawable/ic_close" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center"
+                    android:fontFamily="sans-serif-medium"
+                    android:text="Home screen settings"
+                    android:textColor="@color/oem_text_primary"
+                    android:textSize="18sp" />
+            </FrameLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@drawable/bg_sheet_card"
+                android:orientation="vertical"
+                android:paddingHorizontal="16dp"
+                android:paddingVertical="6dp">
+
+                <LinearLayout
+                    android:id="@+id/rowQuickTransitions"
+                    android:layout_width="match_parent"
+                    android:layout_height="52dp"
+                    android:background="?attr/selectableItemBackground"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="Transition effects"
+                        android:textColor="@color/oem_text_primary"
+                        android:textSize="15sp" />
+
+                    <ImageView
+                        android:layout_width="18dp"
+                        android:layout_height="18dp"
+                        android:contentDescription="@null"
+                        android:src="@drawable/ic_chevron" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:id="@+id/rowQuickIconPack"
+                    android:layout_width="match_parent"
+                    android:layout_height="52dp"
+                    android:background="?attr/selectableItemBackground"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="Icon pack &amp; style"
+                        android:textColor="@color/oem_text_primary"
+                        android:textSize="15sp" />
+
+                    <ImageView
+                        android:layout_width="18dp"
+                        android:layout_height="18dp"
+                        android:contentDescription="@null"
+                        android:src="@drawable/ic_chevron" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:id="@+id/rowQuickSearch"
+                    android:layout_width="match_parent"
+                    android:layout_height="52dp"
+                    android:background="?attr/selectableItemBackground"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="Pixel search bar"
+                        android:textColor="@color/oem_text_primary"
+                        android:textSize="15sp" />
+
+                    <com.google.android.material.switchmaterial.SwitchMaterial
+                        android:id="@+id/swQuickPixelSearch"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="52dp"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="Hide app labels"
+                        android:textColor="@color/oem_text_primary"
+                        android:textSize="15sp" />
+
+                    <com.google.android.material.switchmaterial.SwitchMaterial
+                        android:id="@+id/swQuickHideLabels"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="52dp"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="Lock Home screen layout"
+                        android:textColor="@color/oem_text_primary"
+                        android:textSize="15sp" />
+
+                    <com.google.android.material.switchmaterial.SwitchMaterial
+                        android:id="@+id/swQuickLockLayout"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/btnQuickMoreSettings"
+                android:layout_width="match_parent"
+                android:layout_height="54dp"
+                android:layout_marginTop="12dp"
+                android:background="@drawable/bg_sheet_card"
+                android:fontFamily="sans-serif-medium"
+                android:gravity="center_vertical"
+                android:paddingHorizontal="18dp"
+                android:text="More"
+                android:textColor="@color/oem_accent"
+                android:textSize="16sp" />
         </LinearLayout>
     </FrameLayout>
 </FrameLayout>

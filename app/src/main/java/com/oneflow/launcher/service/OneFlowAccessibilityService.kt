@@ -24,8 +24,6 @@ class OneFlowAccessibilityService : AccessibilityService() {
         @Volatile
         private var instance: OneFlowAccessibilityService? = null
 
-        fun isEnabled(): Boolean = instance != null
-
         fun lockScreen(): Boolean {
             val service = instance ?: return false
             return if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {

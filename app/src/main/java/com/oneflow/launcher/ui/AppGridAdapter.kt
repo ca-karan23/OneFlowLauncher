@@ -11,6 +11,7 @@ import com.oneflow.launcher.databinding.ItemAppIconBinding
 
 class AppGridAdapter(
     private var items: List<HomeItem>,
+    private var hideLabels: Boolean,
     private val onAppClick: (View, AppInfo) -> Unit,
     private val onAppLongClick: (View, AppInfo) -> Unit,
     private val onFolderClick: (View, FolderInfo) -> Unit
@@ -26,6 +27,8 @@ class AppGridAdapter(
     override fun onBindViewHolder(holder: Holder, position: Int) {
         val item = items[position]
         SpringAnimator.attachOneUiPressEffect(holder.binding.root)
+        holder.binding.tvLabel.visibility = if (hideLabels) View.GONE else View.VISIBLE
+
         when (item) {
             is HomeItem.App -> {
                 holder.binding.ivIcon.setImageBitmap(item.info.icon)
@@ -47,8 +50,9 @@ class AppGridAdapter(
 
     override fun getItemCount(): Int = items.size
 
-    fun submitItems(newItems: List<HomeItem>) {
+    fun submitItems(newItems: List<HomeItem>, hideAppLabels: Boolean) {
         items = newItems
+        hideLabels = hideAppLabels
         notifyDataSetChanged()
     }
 }

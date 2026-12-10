@@ -5,6 +5,7 @@ import android.content.Intent
 import android.content.pm.PackageManager
 import android.graphics.Bitmap
 import android.util.LruCache
+import com.oneflow.launcher.icons.IconPackManager
 import com.oneflow.launcher.icons.OneUiIconProcessor
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
@@ -13,8 +14,9 @@ class AppRepository(
     private val context: Context,
     private val prefs: LauncherPrefs
 ) {
-    private val iconProcessor = OneUiIconProcessor(context)
-    private val iconCache = object : LruCache<String, Bitmap>(160) {}
+    val iconPackManager = IconPackManager(context)
+    private val iconProcessor = OneUiIconProcessor(context, iconPackManager)
+    private val iconCache = object : LruCache<String, Bitmap>(180) {}
 
     fun clearCache() {
         iconCache.evictAll()
@@ -29,6 +31,7 @@ class AppRepository(
         val hidden = if (includeHidden) emptySet() else prefs.hiddenPackages
         val useSquircle = prefs.useSquircleMask
         val useBuiltIn = prefs.useBuiltInSystemIcons
+        val activePack = prefs.activeIconPack
 
         resolved
             .asSequence()
@@ -37,19 +40,24 @@ class AppRepository(
             .map { info ->
                 val pkg = info.activityInfo.packageName
                 val act = info.activityInfo.name
-                val cacheKey = "$pkg|$useSquircle|$useBuiltIn"
+                val cacheKey = "$pkg|$act|$activePack|$useSquircle|$useBuiltIn"
                 val iconBmp = iconCache.get(cacheKey) ?: run {
                     val processed = iconProcessor.processIcon(
                         packageName = pkg,
+                        activityName = act,
                         rawDrawable = info.loadIcon(pm),
+                        activeIconPack = activePack,
                         useSquircle = useSquircle,
                         useBuiltInSystemIcons = useBuiltIn
                     )
                     iconCache.put(cacheKey, processed)
                     processed
                 }
+                val origLabel = info.loadLabel(pm).toString().trim()
+                val customLabel = prefs.getCustomLabel(pkg)
                 AppInfo(
-                    label = info.loadLabel(pm).toString().trim(),
+                    label = customLabel ?: origLabel,
+                    originalLabel = origLabel,
                     packageName = pkg,
                     activityName = act,
                     icon = iconBmp

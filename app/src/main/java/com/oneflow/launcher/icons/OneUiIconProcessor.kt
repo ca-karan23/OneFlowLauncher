@@ -1,6 +1,6 @@
 /*
- * Design Direction: Mathematical One UI Squircle Icon Engine (superellipse n = 4.2)
- * Performance: Reuses icon sizes & LruCache friendly bitmaps for Helio P22 60fps
+ * One UI Squircle Icon Engine (superellipse n = 4.2)
+ * Integrates Per-App Custom Icons -> Active Icon Pack (APK/ZIP) -> Built-in One UI Icons -> Adaptive Squircle Mask
  */
 package com.oneflow.launcher.icons
 
@@ -26,9 +26,11 @@ import kotlin.math.pow
 import kotlin.math.sign
 import kotlin.math.sin
 
-class OneUiIconProcessor(private val context: Context) {
-
-    private val iconPx: Int = (58 * context.resources.displayMetrics.density).toInt().coerceAtLeast(112)
+class OneUiIconProcessor(
+    private val context: Context,
+    private val iconPackManager: IconPackManager
+) {
+    private val iconPx: Int = (58 * context.resources.displayMetrics.density).toInt().coerceAtLeast(116)
 
     private data class BuiltInIconSpec(
         val drawableRes: Int,
@@ -38,15 +40,33 @@ class OneUiIconProcessor(private val context: Context) {
 
     fun processIcon(
         packageName: String,
+        activityName: String,
         rawDrawable: Drawable,
+        activeIconPack: String,
         useSquircle: Boolean,
         useBuiltInSystemIcons: Boolean
     ): Bitmap {
-        if (useBuiltInSystemIcons) {
+        // 1. Per-app user-selected custom icon always wins
+        iconPackManager.loadPerAppCustomIcon(packageName)?.let { customBmp ->
+            return if (useSquircle) maskBitmapToSquircle(customBmp) else customBmp
+        }
+
+        // 2. Active third-party APK or imported .zip icon pack
+        if (activeIconPack != "builtin") {
+            iconPackManager.getIconFromActivePack(activeIconPack, packageName, activityName)?.let { packDrawable ->
+                val bmp = drawableToBitmap(packDrawable, iconPx)
+                return if (useSquircle) maskBitmapToSquircle(bmp) else bmp
+            }
+        }
+
+        // 3. Built-in modern One UI-inspired vector icons for core apps
+        if (useBuiltInSystemIcons && activeIconPack == "builtin") {
             matchBuiltInSpec(packageName)?.let { spec ->
                 return renderBuiltInSquircle(spec)
             }
         }
+
+        // 4. Adaptive / legacy icon squircle masking
         return if (useSquircle) {
             renderSquircleFromDrawable(rawDrawable)
         } else {
@@ -60,15 +80,15 @@ class OneUiIconProcessor(private val context: Context) {
         val squirclePath = buildSquirclePath(iconPx.toFloat(), iconPx.toFloat(), 2f)
 
         val bgPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-            color = Color.argb(175, 28, 32, 46)
+            color = Color.argb(150, 26, 28, 38)
             style = Paint.Style.FILL
         }
         canvas.drawPath(squirclePath, bgPaint)
 
         val strokePaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-            color = Color.argb(65, 255, 255, 255)
+            color = Color.argb(75, 255, 255, 255)
             style = Paint.Style.STROKE
-            strokeWidth = iconPx * 0.025f
+            strokeWidth = iconPx * 0.024f
         }
         canvas.drawPath(squirclePath, strokePaint)
 
@@ -82,8 +102,7 @@ class OneUiIconProcessor(private val context: Context) {
             val row = index / 2
             val left = padding + col * (cellSize + gap)
             val top = padding + row * (cellSize + gap)
-            val dest = Rect(left, top, left + cellSize, top + cellSize)
-            canvas.drawBitmap(bmp, null, dest, paint)
+            canvas.drawBitmap(bmp, null, Rect(left, top, left + cellSize, top + cellSize), paint)
         }
         return output
     }
@@ -94,7 +113,7 @@ class OneUiIconProcessor(private val context: Context) {
             lower.contains("dialer") || lower.contains("telecom") || lower.endsWith(".phone") ->
                 BuiltInIconSpec(R.drawable.ic_oneui_phone, Color.parseColor("#24C674"), Color.parseColor("#11995A"))
             lower.contains("messaging") || lower.contains("mms") || lower.endsWith(".messages") ->
-                BuiltInIconSpec(R.drawable.ic_oneui_messages, Color.parseColor("#5B6CF9"), Color.parseColor("#3949D8"))
+                BuiltInIconSpec(R.drawable.ic_oneui_messages, Color.parseColor("#3574F0"), Color.parseColor("#2354C4"))
             lower.contains("camera") ->
                 BuiltInIconSpec(R.drawable.ic_oneui_camera, Color.parseColor("#F0476F"), Color.parseColor("#C9244A"))
             lower.contains("gallery") || lower.contains("photos") ->
@@ -140,7 +159,6 @@ class OneUiIconProcessor(private val context: Context) {
         val rawCanvas = Canvas(raw)
 
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O && drawable is AdaptiveIconDrawable) {
-            // Draw adaptive background + foreground slightly zoomed to eliminate edge gaps
             val overshoot = (iconPx * 0.22f).toInt()
             drawable.background?.let { bg ->
                 bg.setBounds(-overshoot, -overshoot, iconPx + overshoot, iconPx + overshoot)
@@ -154,12 +172,20 @@ class OneUiIconProcessor(private val context: Context) {
             val temp = drawableToBitmap(drawable, iconPx)
             val dominantBg = extractEdgeColor(temp)
             rawCanvas.drawColor(dominantBg)
-            val pad = (iconPx * 0.11f).toInt()
+            val pad = (iconPx * 0.10f).toInt()
             val paint = Paint(Paint.ANTI_ALIAS_FLAG or Paint.FILTER_BITMAP_FLAG)
             rawCanvas.drawBitmap(temp, null, Rect(pad, pad, iconPx - pad, iconPx - pad), paint)
             temp.recycle()
         }
+        return maskBitmapToSquircle(raw)
+    }
 
+    private fun maskBitmapToSquircle(source: Bitmap): Bitmap {
+        val scaled = if (source.width != iconPx || source.height != iconPx) {
+            Bitmap.createScaledBitmap(source, iconPx, iconPx, true)
+        } else {
+            source
+        }
         val masked = Bitmap.createBitmap(iconPx, iconPx, Bitmap.Config.ARGB_8888)
         val outCanvas = Canvas(masked)
         val maskPaint = Paint(Paint.ANTI_ALIAS_FLAG)
@@ -167,8 +193,8 @@ class OneUiIconProcessor(private val context: Context) {
 
         outCanvas.drawPath(squirclePath, maskPaint)
         maskPaint.xfermode = PorterDuffXfermode(PorterDuff.Mode.SRC_IN)
-        outCanvas.drawBitmap(raw, 0f, 0f, maskPaint)
-        raw.recycle()
+        outCanvas.drawBitmap(scaled, 0f, 0f, maskPaint)
+        if (scaled !== source) scaled.recycle()
         return masked
     }
 
@@ -195,7 +221,6 @@ class OneUiIconProcessor(private val context: Context) {
         return Color.rgb(avgR, avgG, avgB)
     }
 
-    /** Generates a smooth One UI superellipse (squircle) path with exponent n = 4.2. */
     private fun buildSquirclePath(width: Float, height: Float, inset: Float): Path {
         val path = Path()
         val cx = width / 2f

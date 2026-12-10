@@ -6,16 +6,16 @@
         <item name="android:colorBackgroundCacheHint">@null</item>
         <item name="android:statusBarColor">@android:color/transparent</item>
         <item name="android:navigationBarColor">@android:color/transparent</item>
-        <item name="colorPrimary">@color/oneflow_primary</item>
-        <item name="colorSecondary">@color/oneflow_accent</item>
+        <item name="colorPrimary">@color/oem_accent</item>
+        <item name="colorSecondary">@color/oem_cyan</item>
     </style>
 
     <style name="Theme.OneFlow.Settings" parent="Theme.Material3.Dark.NoActionBar">
-        <item name="android:windowBackground">@color/oneflow_bg</item>
-        <item name="android:statusBarColor">@color/oneflow_bg</item>
-        <item name="android:navigationBarColor">@color/oneflow_bg</item>
-        <item name="colorPrimary">@color/oneflow_primary</item>
-        <item name="colorSecondary">@color/oneflow_accent</item>
-        <item name="colorSurface">@color/oneflow_surface</item>
+        <item name="android:windowBackground">@color/oem_oled_bg</item>
+        <item name="android:statusBarColor">@color/oem_oled_bg</item>
+        <item name="android:navigationBarColor">@color/oem_oled_bg</item>
+        <item name="colorPrimary">@color/oem_accent</item>
+        <item name="colorSecondary">@color/oem_cyan</item>
+        <item name="colorSurface">@color/oem_card_bg</item>
     </style>
 </resources>
