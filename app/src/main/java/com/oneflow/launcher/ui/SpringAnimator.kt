@@ -78,9 +78,9 @@ object SpringAnimator {
         homeLayer.alpha = 0.78f
 
         val stiffness = (SpringForce.STIFFNESS_LOW / durationScale).coerceIn(140f, 520f)
-        springTo(homeLayer, DynamicAnimation.SCALE_X, 1f, stiffness, SpringForce.DAMPING_RATIO_NO_BOUNCE)
-        springTo(homeLayer, DynamicAnimation.SCALE_Y, 1f, stiffness, SpringForce.DAMPING_RATIO_NO_BOUNCE)
-        springTo(homeLayer, DynamicAnimation.ALPHA, 1f, stiffness, SpringForce.DAMPING_RATIO_NO_BOUNCE)
+        springTo(homeLayer, DynamicAnimation.SCALE_X, 1f, stiffness, SpringForce.DAMPING_RATIO_NO_BOUNCY)
+        springTo(homeLayer, DynamicAnimation.SCALE_Y, 1f, stiffness, SpringForce.DAMPING_RATIO_NO_BOUNCY)
+        springTo(homeLayer, DynamicAnimation.ALPHA, 1f, stiffness, SpringForce.DAMPING_RATIO_NO_BOUNCY)
     }
 
     fun openDrawer(drawer: View, homeLayer: View, durationScale: Float) {
@@ -90,7 +90,7 @@ object SpringAnimator {
 
         val stiffness = (SpringForce.STIFFNESS_MEDIUM / durationScale).coerceIn(220f, 900f)
         springTo(drawer, DynamicAnimation.TRANSLATION_Y, 0f, stiffness, 0.85f)
-        springTo(drawer, DynamicAnimation.ALPHA, 1f, stiffness, SpringForce.DAMPING_RATIO_NO_BOUNCE)
+        springTo(drawer, DynamicAnimation.ALPHA, 1f, stiffness, SpringForce.DAMPING_RATIO_NO_BOUNCY)
 
         homeLayer.animate()
             .scaleX(0.94f)
@@ -115,7 +115,7 @@ object SpringAnimator {
         val stiffness = (SpringForce.STIFFNESS_MEDIUM / durationScale).coerceIn(220f, 900f)
         springTo(homeLayer, DynamicAnimation.SCALE_X, 1f, stiffness, 0.85f)
         springTo(homeLayer, DynamicAnimation.SCALE_Y, 1f, stiffness, 0.85f)
-        springTo(homeLayer, DynamicAnimation.ALPHA, 1f, stiffness, SpringForce.DAMPING_RATIO_NO_BOUNCE)
+        springTo(homeLayer, DynamicAnimation.ALPHA, 1f, stiffness, SpringForce.DAMPING_RATIO_NO_BOUNCY)
     }
 
     fun openFolder(scrim: View, card: View, durationScale: Float) {
@@ -129,7 +129,7 @@ object SpringAnimator {
         val stiffness = (SpringForce.STIFFNESS_MEDIUM / durationScale).coerceIn(240f, 900f)
         springTo(card, DynamicAnimation.SCALE_X, 1f, stiffness, 0.72f)
         springTo(card, DynamicAnimation.SCALE_Y, 1f, stiffness, 0.72f)
-        springTo(card, DynamicAnimation.ALPHA, 1f, stiffness, SpringForce.DAMPING_RATIO_NO_BOUNCE)
+        springTo(card, DynamicAnimation.ALPHA, 1f, stiffness, SpringForce.DAMPING_RATIO_NO_BOUNCY)
     }
 
     fun closeFolder(scrim: View, card: View, durationScale: Float) {
